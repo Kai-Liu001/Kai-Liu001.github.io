@@ -29,7 +29,12 @@
     width = layer.clientWidth;
     height = layer.clientHeight;
     const gutter = Math.max(0, layer.closest('[role="main"]').getBoundingClientRect().left);
-    layer.style.setProperty("--gutter", gutter + "px");
+    // Pass lengths to CSS directly: the site's minifier strips spaces around "+" in calc().
+    const fadeWidth = Math.min(110, Math.max(60, width * 0.08));
+    layer.style.setProperty("--strip-width", Math.round(gutter + fadeWidth) + "px");
+    layer.style.setProperty("--fade-start", gutter * 0.4 + "px");
+    layer.style.setProperty("--fade-middle", gutter * 0.7 + "px");
+    layer.style.setProperty("--text-edge", gutter + 15 + "px");
     const scale = Math.min(window.devicePixelRatio || 1, 2);
     spacing = Math.min(9, Math.max(5, width / 190));
     rows = Math.min(80, Math.max(42, Math.round(height / 11)));
