@@ -126,6 +126,15 @@
               </button>
             </li>
           {% endif %}
+          {% if page.layout == 'about' %}
+            <li class="toggle-container" hidden>
+              <button id="point-cloud-toggle" type="button" aria-label="Pause background animation">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2h3v12H4zm5 0h3v12H9z"/>
+                </svg>
+              </button>
+            </li>
+          {% endif %}
         </ul>
       </div>
     </div>

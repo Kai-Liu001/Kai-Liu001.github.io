@@ -66,6 +66,10 @@
   <link rel="shortcut icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache}}">
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
+{% if page.layout == 'about' %}
+  <link rel="stylesheet" href="{{ '/assets/css/point-cloud.css' | relative_url | bust_file_cache }}">
+  <script defer src="{{ '/assets/js/point-cloud.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
 
 <!-- Dark Mode -->
